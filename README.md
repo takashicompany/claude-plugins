@@ -36,6 +36,7 @@ codex plugin marketplace add ./.
 | [tush-push](https://github.com/takashicompany/tush-push) | Claude Codeの応答完了時・承認待ち時にPushover経由でプッシュ通知を送る |
 | playbook | プロンプト送信時にルールファイルを自動で注入するHookプラグイン |
 | booth-review | 回答完了時に根拠チェックを強制するHookプラグイン |
+| tenken | 返事を終える前に別のAIが返事と会話の記録を点検し、裏付けのない言い切り・止められた作業・頼まれていない作業・分かりにくい長文を差し戻すHookプラグイン（Claude Code のみ。入れたいプロジェクトだけで有効にする） |
 | google-play-assets-unity | Unity Editorを操作できるツール（Unity MCP・uLoop CLI等）を使ってGoogle Play公開用画像素材を生成するスキル |
 | google-play-assets-playwright | Playwright（CLI・MCP等）を使ってWebゲームのGoogle Play公開用画像素材を生成するスキル |
 | claude-utils / codex-utils | AIコミット・コミット前チェック・ユーザーへの質問などの汎用ユーティリティ |
