@@ -44,6 +44,16 @@
       "category": "development"
     },
     {
+      "name": "tenken",
+      "description": "返事を終える前に別のAIが返事と会話の記録を点検し、裏付けのない言い切り・止められた作業・頼まれていない作業・分かりにくい長文を差し戻すHookプラグイン",
+      "version": "0.1.0",
+      "author": {
+        "name": "takashicompany"
+      },
+      "source": "./plugins/tenken",
+      "category": "development"
+    },
+    {
       "name": "google-play-assets-unity",
       "description": "Unity Editorを操作できるツール（Unity MCP・uLoop CLI等）を使ってGoogle Play公開用の画像素材（スクリーンショット・アイコン・フィーチャーグラフィック）をAIが自動生成するスキル",
       "version": "0.1.1",

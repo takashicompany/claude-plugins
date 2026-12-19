@@ -1,0 +1,16 @@
+{
+  "description": "返事を終える前に、別のAIが返事と会話の記録を点検する",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/stop-review.mjs\"",
+            "timeout": 300
+          }
+        ]
+      }
+    ]
+  }
+}
