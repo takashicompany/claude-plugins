@@ -1,24 +1,25 @@
 #!/usr/bin/env node
-// 点検のオン・オフを、プロジェクトのフォルダ単位で切り替える。初めはオフ。
-// 使い方: node toggle.mjs on|off|status [プロジェクトのフォルダ]
-// オンのときは <プロジェクト>/.claude/tenken.on を置く。オフにするとこのファイルを消す。
+// 点検のオン・オフを切り替える。
+// 使い方: node toggle.mjs global-on|global-off|folder-on|folder-off|status [起動したフォルダ]
 import fs from "node:fs";
 import path from "node:path";
+import { globalFlagPath, folderFlagPaths, readState, describe } from "./state.mjs";
 
 const [mode, dirArg] = process.argv.slice(2);
-const projectDir = dirArg || process.env.CLAUDE_PROJECT_DIR || process.cwd();
-const flag = path.join(projectDir, ".claude", "tenken.on");
+const folder = dirArg || process.env.CLAUDE_PROJECT_DIR || process.cwd();
+const stamp = () => `${new Date().toISOString()}\n`;
+const put = (p) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, stamp()); };
+const del = (p) => fs.rmSync(p, { force: true });
+const f = folderFlagPaths(folder);
 
-if (mode === "on") {
-  fs.mkdirSync(path.dirname(flag), { recursive: true });
-  fs.writeFileSync(flag, `on since ${new Date().toISOString()}\n`);
-  console.log(`点検をオンにしました（${projectDir}）`);
-} else if (mode === "off") {
-  fs.rmSync(flag, { force: true });
-  console.log(`点検をオフにしました（${projectDir}）`);
-} else if (mode === "status") {
-  console.log(fs.existsSync(flag) ? `点検はオンです（${projectDir}）` : `点検はオフです（${projectDir}）`);
-} else {
-  console.error("使い方: toggle.mjs on|off|status [プロジェクトのフォルダ]");
-  process.exit(1);
+switch (mode) {
+  case "global-on": put(globalFlagPath()); console.log("全体の設定をオンにしました。"); break;
+  case "global-off": del(globalFlagPath()); console.log("全体の設定をオフにしました。"); break;
+  case "folder-on": del(f.off); put(f.on); console.log("起動したフォルダの設定をオンにしました。"); break;
+  case "folder-off": del(f.on); put(f.off); console.log("起動したフォルダの設定をオフにしました。"); break;
+  case "status": break;
+  default:
+    console.error("使い方: toggle.mjs global-on|global-off|folder-on|folder-off|status [起動したフォルダ]");
+    process.exit(1);
 }
+console.log(describe(readState(folder)));

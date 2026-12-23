@@ -46,7 +46,7 @@
     {
       "name": "tenken",
       "description": "返事を終える前に別のAIが返事と会話の記録を点検し、裏付けのない言い切り・止められた作業・頼まれていない作業・分かりにくい長文を差し戻すHookプラグイン",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "author": {
         "name": "takashicompany"
       },
