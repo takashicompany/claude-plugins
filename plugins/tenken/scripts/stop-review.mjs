@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { readState } from "./state.mjs";
 
 const MODEL = process.env.TENKEN_MODEL || "sonnet";
 const REVIEW_TIMEOUT_MS = Number(process.env.TENKEN_TIMEOUT_MS || 240000);
@@ -38,8 +39,9 @@ try {
 if (input.stop_hook_active) done(null, "stop_hook_active");
 
 const projectDir = process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd();
-// 初めはオフ。<プロジェクト>/.claude/tenken.on があるときだけ点検する
-if (!fs.existsSync(path.join(projectDir, ".claude", "tenken.on"))) done(null, "off");
+// 全体の設定と、起動したフォルダの設定（優先）で、点検するかを決める。初めはオフ
+const state = readState(projectDir);
+if (state.effective !== "on") done(null, `off(${state.source})`);
 
 const reply = (input.last_assistant_message || "").trim();
 if (reply.length < MIN_REPLY_CHARS) done(null, "short");
