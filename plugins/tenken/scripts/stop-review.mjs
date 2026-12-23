@@ -38,7 +38,8 @@ try {
 if (input.stop_hook_active) done(null, "stop_hook_active");
 
 const projectDir = process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd();
-if (fs.existsSync(path.join(projectDir, ".claude", "tenken.off"))) done(null, "off");
+// 初めはオフ。<プロジェクト>/.claude/tenken.on があるときだけ点検する
+if (!fs.existsSync(path.join(projectDir, ".claude", "tenken.on"))) done(null, "off");
 
 const reply = (input.last_assistant_message || "").trim();
 if (reply.length < MIN_REPLY_CHARS) done(null, "short");
